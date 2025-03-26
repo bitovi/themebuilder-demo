@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "themebuilder-demo",
+  "main": "./src/api/index.ts",
+  "compatibility_date": "2024-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "poll-kendo",
+      "database_id": "d9635cdb-ec5e-4d70-b529-5baa15867a70",
+      "migrations_dir": "src/api/drizzle/migrations"
+    }
+  ]
+}

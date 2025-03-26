@@ -1,0 +1,39 @@
+{
+  "name": "themebuilder-demo",
+  "description": "Progress x Bitovi: Themebuilder Demo",
+  "version": "1.0.0",
+  "cloudflare": {
+    "label": "Themebuilder Demo",
+    "products": [
+      "Workers"
+    ],
+    "categories": [],
+    "icon_urls": [
+      "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/5ca0ca32-e897-4699-d4c1-6b680512f000/public"
+    ],
+    "preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public"
+  },
+  "dependencies": {
+    "hono": "4.7.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "0.1.1",
+    "@cloudflare/workers-types": "^4.20250319.0",
+    "globals": "15.14.0"
+  },
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "deploy": "npm run build && wrangler deploy",
+    "dev": "vite build --watch & wrangler dev",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "typegen": "wrangler types",
+    "drizzle:generate": "drizzle-kit generate --out ./src/api/drizzle/migrations --schema ./src/api/drizzle/schema.ts --dialect sqlite",
+    "drizzle:migrate": "wrangler d1 migrations apply DB",
+    "drizzle:migrate:local": "wrangler d1 migrations apply DB",
+    "drizzle:migrate:prod": "wrangler d1 migrations apply DB --remote",
+    "drizzle:types": "npm run typegen",
+    "setup": "npm install && npm run drizzle:generate && npm run drizzle:migrate && npm run drizzle:types"
+  },
+  "type": "module"
+}
